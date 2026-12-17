@@ -220,3 +220,37 @@ public class HubGraph {
         System.out.println("Graph Storage: O(V + E)");
     }
 }
+Output:
+Total Hubs: 10
+Total Direct Routes: 12
+
+===== ADJACENCY LIST =====
+101 -> 102 103 
+102 -> 101 104 105 
+103 -> 101 106 107 
+104 -> 102 108 
+105 -> 102 108 
+106 -> 103 109 
+107 -> 103 109 
+108 -> 104 105 110 
+109 -> 106 107 110 
+110 -> 108 109 
+
+===== BFS SHORTEST ROUTE =====
+Source Hub: 101
+Destination Hub: 110
+Shortest Route: [101, 102, 104, 108, 110]
+Minimum Hops: 4
+Hubs Processed: 10
+
+===== DFS REACHABLE HUBS =====
+Central Depot: 101
+Reachable Hubs: 101 102 104 108 105 110 109 106 103 107 
+Total Reachable Hubs: 10
+
+===== COMPLEXITY =====
+BFS Time: O(V + E)
+DFS Time: O(V + E)
+BFS Auxiliary Space: O(V)
+DFS Auxiliary Space: O(V)
+Graph Storage: O(V + E)
