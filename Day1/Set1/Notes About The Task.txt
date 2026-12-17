@@ -22,3 +22,42 @@ Complexity and Data Structure Rationale
     Greedy: Time O(k + C), Space O(1)
     Dynamic Programming: Time O(A × k), Space O(A)
 Here, n represents the number of elements, k represents the number of denominations, A represents the refund amount, and C represents the number of selected coins.
+
+
+1. Searching benchmark
+They explicitly ask you to compare Linear Search and Binary Search on 50,000 records.
+
+Your console output should follow this format:
+Total Orders: 50000
+Searching Order ID: 45000
+
+Parameter	Linear Search	Binary Search
+Records	50,000	50,000
+Execution time	Measured time	Measured time
+Worst-case comparisons	50,000	16
+Time complexity	O(n)	O(log n)
+Space complexity	O(1)	O(1)
+2. Sorting benchmark
+They explicitly ask you to compare Bubble Sort, Merge Sort and Java's built-in sort on 10,000 records.
+Total Orders: 10000
+
+Bubble Sort: ... ns
+Merge Sort: ... ns
+Built-in Sort: ... ns
+
+All results match: true
+
+
+Parameter	Bubble Sort	Merge Sort	Built-in Sort
+Records	10,000	10,000	10,000
+Execution time	Measured	Measured	Measured
+Time complexity	O(n²)	O(n log n)	O(n log n)
+Space complexity	O(1)	O(n)	O(n)
+All three sorting algorithms must receive identical copies of the original unsorted dataset.
+3. Which tasks require benchmarking?
+Task	Requirement
+Searching	Actual execution time comparison on 50,000 records
+Sorting	Actual execution time comparison on 10,000 records
+Duplicate Detection	Time and space complexity
+Stack and Queue	Compare custom and built-in implementations; timing is useful but not explicitly required
+Greedy and DP	Compare correctness, number of coins and complexity
