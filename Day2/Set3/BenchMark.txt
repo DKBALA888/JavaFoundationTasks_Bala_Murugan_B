@@ -1,0 +1,181 @@
+
+1. HubBST.java - Binary Search Tree
+-----------------------------------
+15 hub codes (101 to 115) are stored using insert and search operations.
+The given insertion order creates a balanced BST. Inserting the same
+codes in ascending order creates a right-skewed tree.
+
+Metric                         Balanced BST    Sorted-input BST
+Number of hubs                 15              15
+Height (number of edges)        3              14
+Nodes visited to find 115       4              15
+Node visits during insertion  34             105
+Search time                    O(log n)        O(n)
+Tree storage                   O(n)            O(n)
+
+Searching hub 115 visits 108, 112, 114 and 115 in the balanced tree.
+The skewed tree visits all 15 hubs. The balanced tree uses 73.33%
+fewer node visits for this search. Hub 106 is found; hub 120 is absent.
+Inorder traversal gives hub codes in ascending order.
+Building a balanced BST by this insertion pattern takes O(n log n)
+visits; building a skewed BST from sorted input takes O(n^2).
+Height calculation takes O(n) time and O(h) recursive space, where h
+is the number of levels up to a constant adjustment for edge height.
+A BST is useful for ordered lookup, but this implementation does not
+balance itself automatically.
+
+2. ParcelHashMap.java - Parcel Lookup and Duplicate Scans
+---------------------------------------------------------
+HashMap stores parcels using their tracking numbers. HashSet stores
+trackingNumber|hubCode keys to detect repeated scans at the same hub.
+The same parcel scanned at a different hub is not a duplicate.
+
+Sample results:
+Total parcels: 8
+Total scans: 15
+Duplicate scans: 3
+Unique scans: 12
+TR1003 lookup: found (Kumar, Madurai)
+TR9999 lookup: not found
+Repeated scans: TR1001 at 101, TR1002 at 102, TR1003 at 103.
+
+Metric                         List scan       HashMap / HashSet
+Parcel lookup                  O(p)            O(1) average
+Duplicate detection            O(n^2)          O(n) average
+Duplicate-check extra space    O(1)            O(n)
+
+For 15 scans, checking every possible pair requires 105 comparisons.
+HashSet processes 15 scan records. For 100,000 scans, an exhaustive
+pairwise scan requires 4,999,950,000 comparisons, while HashSet
+processes 100,000 records with expected constant-time membership
+operations. Record iterations and pair comparisons are different
+units; they are not a measured speed ratio. The code uses contains()
+and add() for new keys (27 total set calls for the 15 scans).
+Hash collisions are handled internally; equals() checks actual key
+equality. Space for parcel storage and scan tracking is O(p + n),
+assuming bounded-length keys. Hashing is chosen for fast lookup and
+avoiding repeated pairwise checks.
+
+3. HubGraph.java - BFS and DFS
+-----------------------------
+The network uses 10 hubs and 12 bidirectional routes. An adjacency
+list stores each route twice, giving 24 neighbor entries.
+
+Adjacency list:
+101 -> 102 103
+102 -> 101 104 105
+103 -> 101 106 107
+104 -> 102 108
+105 -> 102 108
+106 -> 103 109
+107 -> 103 109
+108 -> 104 105 110
+109 -> 106 107 110
+110 -> 108 109
+
+BFS shortest route: 101 -> 102 -> 104 -> 108 -> 110
+Minimum hops: 4
+BFS hubs processed: 10
+DFS order: 101 102 104 108 105 110 109 106 103 107
+Total reachable hubs: 10 (including central depot 101)
+
+Metric                         BFS             DFS
+Hubs processed                 10              10
+Neighbor entries examined      22              24
+Time complexity                O(V + E)        O(V + E)
+Auxiliary space                O(V)            O(V)
+Minimum-hop guarantee          Yes             No
+Main structure                 Queue           Recursion stack
+
+BFS stops when hub 110 is dequeued, before scanning its two neighbors.
+DFS scans every adjacency entry because all hubs are reachable.
+An adjacency matrix needs 100 cells, compared with 24 neighbor entries
+plus 10 list headers for the adjacency list. These are storage counts,
+not byte measurements. Matrix-based traversal takes O(V^2) time.
+BFS is chosen for minimum hops in an unweighted graph, and DFS for
+reachability. The algorithm does not optimize physical distance.
+
+4. SlidingWindow.java - Highest Four-Hour Average
+------------------------------------------------
+The program uses 24 hourly parcel counts and a fixed window of 4 hours.
+Busiest period: 17:00 to 21:00
+Hourly counts: 400, 450, 500, 420
+Total parcels: 1770
+Highest average: 442.5 parcels/hour
+Windows checked: 21
+Empty input: Insufficient Data
+
+Metric                         Brute force     Sliding Window
+Windows checked                21              21
+Add/subtract operations        84              44
+Time (variable window k)       O(n*k)          O(n)
+Auxiliary space                O(1)            O(1)
+
+Brute force: (24 - 4 + 1) * 4 = 84 additions.
+Sliding window: 4 + 2 * (24 - 4) = 44 additions/subtractions.
+The reduction is 47.62%. These counts exclude loop control, comparisons
+and output. For a fixed window of 4, both methods are O(n), but the
+sliding window avoids recalculating overlapping sums. It is chosen
+because all windows have the same length and only the outgoing and
+incoming counts need to be updated.
+
+5. TwoPointers.java - Route Palindrome
+-------------------------------------
+Route descriptions are normalized to uppercase and split into complete
+alphanumeric hub codes. Two pointers compare codes from opposite ends.
+No reversed copy of the token list is required.
+
+Sample test                            Result    Comparisons
+101 -> 102 -> 103 -> 102 -> 101         true      2
+101 -> 102 -> 103                       false     1
+HUB101 -> hub102 -> Hub101              true      1
+HUB101 / HUB102 - HUB101                true      1
+HUB101 -> HUB101 -> HUB101              true      1
+HUB101                                 true      0
+Empty route                            true      0
+
+The first two rows abbreviate the HUB prefix for readability.
+
+Metric                         Reverse & compare   Two Pointers
+Codes in large example         100000              100000
+Maximum code comparisons       100000              50000
+Checking time (worst case)     O(n)                O(n)
+Extra space after tokenization O(n)                O(1)
+
+The two-pointer check performs 50% fewer comparisons than a full
+comparison against a reversed copy for a 100,000-code palindrome.
+It may stop at the first mismatch. Both methods require tokenization
+in this example. Normalization and splitting take O(L) time and
+O(L) space, where L is the input string length. The complete algorithm
+therefore takes O(L) time and O(L) auxiliary space. Two pointers are
+chosen to avoid allocating an additional reversed list. Empty input
+is treated as a palindrome, and punctuation separates hub codes.
+
+FINAL COMPLEXITY AND DECISION TABLE
+-----------------------------------
+Problem                 Algorithm        Time              Space
+Hub insert/search       BST              O(log n) avg      O(n) tree
+                                         O(n) worst        O(h) recursion
+Tree height             Recursion        O(n)              O(h) extra
+Parcel lookup           HashMap          O(1) avg          O(p) storage
+Duplicate scans         HashSet          O(n) avg          O(n) extra
+Minimum-hop route       BFS              O(V + E)          O(V) extra
+Reachable hubs          DFS              O(V + E)          O(V) extra
+Peak parcel window      Sliding Window   O(n)              O(1) extra
+Route palindrome        Two Pointers     O(n) code checks  O(1) after split
+Full palindrome input   Normalization +  O(L)              O(L) extra
+                        Two Pointers
+
+Graph storage: O(V + E). Hashing complexity assumes bounded-length
+keys, good distribution and bounded load factor. n denotes the input
+record or code count, p the parcel count, V the hubs, E the routes,
+h the tree height and L the route description length.
+
+CONCLUSION
+----------
+BST supports ordered hub lookup, while hashing gives fast parcel
+lookup and duplicate scan detection. BFS finds the shortest route
+in terms of hops and DFS finds connected hubs. Sliding Window reduces
+repeated calculations for peak traffic, and Two Pointers checks route
+symmetry without an extra reversed array. The comparisons show how
+choosing a suitable data structure improves efficiency.
