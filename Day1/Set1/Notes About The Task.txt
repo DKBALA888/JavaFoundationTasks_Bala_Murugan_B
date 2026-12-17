@@ -1,0 +1,24 @@
+Complexity and Data Structure Rationale
+1. Searching:
+  I used Linear Search and Binary Search to find orders by order ID. Binary Search is faster because it divides the sorted array into halves.
+    Linear Search: Time O(n), Space O(1)
+    Binary Search: Time O(log n), Space O(1)
+2. Sorting:
+  I used Bubble Sort, Merge Sort and Java's built-in sort to arrange orders by amount in descending order. Merge Sort is more efficient for larger datasets.
+    Bubble Sort: Time O(n²), Space O(1)
+    Merge Sort: Time O(n log n), Space O(n)
+    Built-in Sort: Time O(n log n), Space O(n)
+3. Duplicate Detection:
+  I used HashSet to identify duplicate orders based on customer ID, amount and creation minute. It avoids unnecessary comparisons and provides fast searching.
+    Time: O(n) on average
+    Space: O(n)
+4. Stack and Queue:
+  I used Stack for undoing the last order edit because it follows LIFO. Queue is used for order dispatch because it follows FIFO. Built-in structures are easier to implement than custom structures.
+    Custom Stack and Queue: Time O(1) per operation
+    Built-in Stack and Queue: Time O(1) amortized per operation
+    Space: O(n) for both
+5. Greedy and Dynamic Programming:
+  I used the Greedy Algorithm to select the largest denomination first. Since greedy does not always give the minimum number of coins, I used Dynamic Programming to find the optimal solution.
+    Greedy: Time O(k + C), Space O(1)
+    Dynamic Programming: Time O(A × k), Space O(A)
+Here, n represents the number of elements, k represents the number of denominations, A represents the refund amount, and C represents the number of selected coins.
