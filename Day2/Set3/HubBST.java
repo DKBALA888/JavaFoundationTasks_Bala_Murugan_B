@@ -207,3 +207,31 @@ public class HubBST {
         System.out.println("Height Calculation: O(n)");
     }
 }
+Output:
+===== NORMAL INSERTION =====
+Total Hubs: 15
+Tree Height: 3
+Inorder Traversal:
+101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 
+
+===== SEARCH TEST =====
+Search Hub 106: true
+Search Hub 120: false
+
+===== SORTED INSERTION =====
+Total Hubs: 15
+Tree Height: 14
+
+===== COMPARISON =====
+Normal BST Height: 3
+Sorted BST Height: 14
+Searching Hub: 115
+Normal BST Comparisons: 4
+Sorted BST Comparisons: 15
+
+===== COMPLEXITY =====
+Average Search: O(log n)
+Worst Case Search: O(n)
+Average Insertion: O(log n)
+Worst Case Insertion: O(n)
+Height Calculation: O(n)
