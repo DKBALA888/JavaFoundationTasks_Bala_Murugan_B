@@ -1,103 +1,157 @@
-TASK 1 - BINARY SEARCH TREE (ClaimBST.java)
-A BST stores 15 unique claim IDs. Inorder traversal returns claim IDs in
-ascending order. Preorder and postorder visit nodes in different orders.
+The SKU lookup timing test was executed using OpenJDK 21 in a reference
+Linux environment, using the same algorithms and data as SKUHashTable.java.
+Five separate JVM runs were used. Other task results are calculated operation
+counts from the supplied sample inputs, not measured execution times.
+The comparison baselines are theoretical unless stated otherwise.
 
-Benchmark / comparison:
-- Total unique claims: 15; tree height: 4 levels.
-- Search for 1006: found after 3 node checks (1008, 1004, 1006).
-- Linear search on the original insertion-order array: 5 checks for 1006.
-- Search for 1020: not found (4 BST node checks vs 15 linear checks).
-- Each traversal visits 15 nodes.
-- Duplicate 1006 is rejected; empty-tree search returns false.
-BST search/insert: O(log n) for balanced trees, O(n) worst case.
-Linear search: O(n) worst case. Traversals: O(n).
-Tree storage: O(n); recursive auxiliary space: O(h), where h is tree height.
+TASK 1 - CATEGORY BST (CategoryBST.java)
+---------------------------------------
+A Binary Search Tree was used to insert, search and display 15 categories.
+Inorder traversal displays the categories in alphabetical order. Preorder
+visits the root first, and postorder visits the root last.
 
-TASK 2 - DUPLICATE CLAIM DETECTION (DuplicateClaims.java)
-HashSet stores a normalized key consisting of policy number and incident
-date. Whitespace is removed and letters are converted to uppercase.
+Inorder: Automotive Beauty Books Clothing Electronics Furniture Garden
+         Grocery Health Home Jewelry Kids Shoes Sports Toys
+Preorder: Grocery Clothing Beauty Automotive Books Furniture Electronics
+          Garden Kids Home Health Jewelry Sports Shoes Toys
+Postorder: Automotive Books Beauty Electronics Garden Furniture Clothing
+           Health Jewelry Home Shoes Toys Sports Kids Grocery
 
-Benchmark / comparison:
-- Input claims: 15; duplicate submissions: 4; unique claims: 11.
-- Duplicate claim IDs: 1006, 1007, 1008, 1015.
-- Empty input: 0 claims and 0 duplicates.
-- HashSet processes 15 records in one pass; a full pairwise scan could
-  compare 105 pairs for 15 records (n(n-1)/2).
-- At 100,000 records: 100,000 hash-based record iterations vs up to
-  4,999,950,000 pair comparisons in a nested scan.
-- Collision test: AN|2026-12-01 and C0|2026-12-01 have equal Java hash
-  codes but different values. Both keys are retained (HashSet size 2).
-HashSet uses equality checks to distinguish colliding keys; a matching hash
-code alone does not identify a duplicate.
-HashSet: O(n) expected time and O(n) space for bounded-length keys.
-Nested scan: O(n^2) worst-case time and O(1) extra space for direct comparison.
-For key length m, normalization and hashing add O(m) work per record.
+Search comparison (number of records/nodes examined):
+Search target     BST       Linear search (original insertion array)
+Electronics       4         10
+Mobile (missing)  4         15
+Each traversal    15        Not applicable
 
-TASK 3 - CLAIM APPROVAL GRAPH (ClaimApprovalGraph.java)
-A directed adjacency-list graph models Registration, Assessment, Surveyor
-and Settlement. BFS finds the shortest unweighted path. DFS detects loops.
+The sample tree is balanced, with 4 levels. Each traversal visits all 15
+nodes. BST lookup avoids branches that cannot contain the requested key.
+Insert/search: O(log n) average for a reasonably balanced tree; O(n) worst.
+Traversal: O(n) time. Tree storage: O(n). Recursive extra space: O(h),
+where h is tree height (O(log n) balanced, O(n) worst case).
 
-Benchmark / comparison:
-- Original graph: 4 vertices and 4 directed edges.
-- BFS shortest path: Registration -> Assessment -> Settlement.
-- Shortest path: 2 transitions, compared with 3 via Surveyor.
-- BFS removes 4 vertices from its queue and examines 4 edges in this test.
-- DFS on the original graph visits 4 vertices and examines 4 edges.
-- Original graph: no cycle. Adding Settlement -> Assessment creates a cycle.
-- Duplicate edge is ignored; reverse path is unreachable before the cycle
-  is added. Empty graph has no cycle and no path.
-BFS uses a queue and parent array; DFS uses recursion and a state array.
-Both have O(V + E) worst-case time and O(V) auxiliary space.
-Graph storage: O(V + E). Duplicate-edge checking during insertion costs
-O(outdegree) with the ArrayList representation.
+TASK 2 - SKU HASH TABLE (SKUHashTable.java)
+------------------------------------------
+A custom hash table with linked-list chaining was compared with Java HashMap.
+Collision example: capacity = 5; 1001 % 5 = 1 and 1006 % 5 = 1.
+Bucket 1: [1006, Keyboard] -> [1001, Laptop] -> null.
+Both SKUs can be retrieved; missing SKU 9999 returns null.
 
-TASK 4 - LONGEST CLAIM SPIKE (SlidingWindow.java)
-A variable-size sliding window finds consecutive days with more than 100
-claims. The window resets when the daily count is 100 or less.
+Timing benchmark setup:
+100,000 sequential SKUs (1001 through 101000).
+100,000 successful random lookups, using Random(42) for both tables.
+Custom table capacity: 65,536; built-in HashMap automatically resizes.
+Both tables were warmed up before measuring with System.nanoTime().
+Insertion and printing were excluded from timing.
 
-Benchmark / comparison:
-- Input: 30 days; longest run: 7 days (day 11 through day 17).
-- Counts: 120, 135, 150, 160, 175, 180, 140.
-- Sliding window examines 30 daily counts to find the longest run.
-- Worst-case nested scan of 30 all-spike days: 465 element checks.
-- Empty input: 0 days; repeated values [120,120,120,90,110]: 3 days.
-- No spike [80,90,100,95]: 0 days; all spike [110,120,130,140]: 4 days.
-Sliding window: O(n) time and O(1) auxiliary space.
-Nested scan: O(n^2) worst-case time and O(1) auxiliary space.
-Printing the selected period adds at most O(n) time.
+Run    Custom table (ms)    Built-in HashMap (ms)
+1      4.890552             10.061181
+2      3.571033              8.939000
+3      2.272176              9.751217
+4      3.637553              8.956421
+5      3.422640             12.555010
+Median 3.571033              9.751217
 
-TASK 5 - MERGING SORTED CLAIM LISTS (TwoPointers.java)
-Two pointers merge sorted claim IDs from two regional offices by copying
-the smaller current element, then copying any remaining elements.
+Median time per lookup: custom 35.71 ns; HashMap 97.51 ns.
+Both found all 100,000 requested products in every run.
+In this reference test the custom table was about 2.73 times faster based
+on median time. This does not prove it is always faster: the custom table
+uses primitive int keys and simple modulo indexing; HashMap uses boxed
+Integer keys, different capacity and general-purpose collision handling.
+The run order, JVM warm-up and hardware can influence results. Eclipse
+measurements on another computer will differ.
 
-Benchmark / comparison:
-- Office 1: 8 claims; Office 2: 7 claims.
-- Merged result: 15 claims in ascending order (1001 through 1015).
-- Normal test: 14 key comparisons and 15 element copies; no extra sorting.
-- Duplicate test: [1001,1001,1003,1004,1005,1005] (duplicates preserved).
-- First list empty: 7 claims copied; both empty: 0 claims.
-- Different-length test: 2 + 4 claims = 6 sorted claims.
-Two pointers: O(n + m) time, O(n + m) output space, O(1) extra space
-excluding the output. Concatenate and general comparison-sort: typically
-O((n + m) log(n + m)) worst-case time with an efficient comparison sort.
+Average lookup: O(1) with good distribution and bounded load factor.
+Custom chaining worst-case lookup: O(n). Custom storage: O(n + b),
+where b is bucket count. HashMap storage: O(n) under normal resizing.
+HashMap provides automatic resizing and linked-list/tree collision bins.
 
-FINAL COMPLEXITY AND DECISION TABLE
---------------------------------------------------------------------------
-Task / technique       Time                         Space / reason
---------------------------------------------------------------------------
-BST insert/search      O(log n) balanced; O(n) worst O(n) tree; ordered IDs
-BST traversal          O(n)                         O(h) recursion
-HashSet detection      O(n) expected*               O(n)*; fast look-up
-BFS shortest path      O(V + E)                     O(V) aux; shortest path
-DFS loop detection     O(V + E)                     O(V) aux; detects cycles
-Sliding window         O(n)                         O(1) aux; single scan
-Two pointers merge     O(n + m)                     O(1) aux; no extra sort
---------------------------------------------------------------------------
-*For bounded-length keys and normal hash distribution. Graph storage is
-O(V + E); merge output storage is O(n + m). BST recursion uses O(h).
+TASK 3 - DEPLOYMENT GRAPH (DeploymentGraph.java)
+-----------------------------------------------
+A directed graph with an adjacency list represents 6 microservices and 6
+dependencies. Edges are stored from prerequisite to dependent. BFS uses
+Kahn's topological sort; DFS uses a state array and a finishing stack.
+
+BFS: Database -> Notification -> Inventory -> Pricing -> Payment -> Cart
+DFS: Notification -> Database -> Inventory -> Payment -> Pricing -> Cart
+Both orders are valid because every prerequisite appears before its dependent.
+
+Normal graph comparison:
+Method          Vertices processed    Edges examined (core traversal)
+BFS             6                     6
+DFS             6                     6
+BFS additionally scans all 6 edges initially to calculate indegrees.
+
+After adding Database depends on Cart, both algorithms detect a cycle.
+BFS detects that fewer than 6 vertices were processed. DFS detects an edge
+to a vertex currently being visited. No valid deployment order exists.
+Both: O(V + E) time and O(V) auxiliary space.
+Adjacency list storage: O(V + E).
+
+TASK 4 - TRAFFIC SLIDING WINDOW (SlidingWindow.java)
+--------------------------------------------------
+24 hourly rates generate 1,440 minute-level traffic records. The window
+contains 180 minutes (3 hours). A fixed sliding window adds the incoming
+value and subtracts the outgoing value instead of recomputing the sum.
+
+Busiest period: 18:00 to 21:00 (end exclusive).
+Maximum requests: (220 + 250 + 210) * 60 = 40,800.
+Average requests per minute: 226.67.
+
+Method             Windows examined    Add/subtract operations
+Brute force        1,261               226,980
+Sliding window     1,261                 2,700
+
+Brute force: (1440 - 180 + 1) * 180 = 226,980 additions.
+Sliding window: 180 initial additions + 1260 * 2 = 2,700 operations.
+The sliding window uses about 98.81% fewer sum-update operations.
+Brute force: O(n*k) time. Sliding window: O(n) time.
+Both use O(1) auxiliary space excluding the input array (O(n) storage).
+The traffic data is synthetic and constant within each hour.
+
+TASK 5 - GIFT CARD PAIR SEARCH (TwoPointers.java)
+------------------------------------------------
+Two pointers search a sorted list of 15 distinct order values (100 to 1500,
+step 100), using a gift card target of 1500. If the sum is too small, move
+left forward; if too large, move right backward; if equal, print the pair
+and move both pointers.
+
+Matching pairs:
+100 + 1400, 200 + 1300, 300 + 1200, 400 + 1100,
+500 + 1000, 600 + 900, 700 + 800.
+Total pairs: 7.
+
+Method          Pair-sum checks   Time complexity    Extra space
+Brute force     105               O(n^2)             O(1)
+Two pointers      8               O(n)               O(1)
+
+Brute force checks 15*14/2 = 105 pairs. Two pointers checks 8 sums in
+this example, approximately 92.38% fewer. The array must already be sorted.
+The code assumes distinct values; repeated values may require additional
+logic if every matching index pair must be reported.
+
+FINAL DECISION AND COMPLEXITY TABLE
+-----------------------------------
+Task  Problem             Structure/pattern       Time              Space
+1     Category search     BST                     O(log n) avg      O(n)*
+1     Category traversal  Inorder/pre/postorder   O(n)              O(h)**
+2     SKU lookup          Chaining / HashMap      O(1) avg          O(n+b)*
+3     Deployment          BFS/DFS graph           O(V+E)            O(V)**
+4     Peak traffic        Sliding window          O(n)              O(1)**
+5     Gift-card pairs     Two pointers            O(n)              O(1)**
+
+* Storage; ** Auxiliary space, excluding input/output.
+BST search worst case is O(n). Custom hash lookup worst case is O(n).
+Graph storage is O(V+E). For the hash table, b is the bucket count.
+
+REASON FOR EACH CHOICE
+1. BST: maintains sorted categories and avoids unnecessary search branches.
+2. Hash table: direct bucket access and collision handling for fast SKU lookup.
+3. Graph: represents dependencies; topological sorting ensures valid order.
+4. Sliding window: reuses overlapping sums and avoids repeated computation.
+5. Two pointers: eliminates unnecessary comparisons in sorted order values.
 
 CONCLUSION
-Each solution uses a suitable data structure or algorithm to reduce
-unnecessary comparisons and improve efficiency. The sample programs cover
-normal input, empty input and duplicate input where relevant. The operation
-counts are reference calculations, not machine-dependent timing measurements
+The five solutions use suitable data structures and patterns to reduce
+unnecessary computations. The SKU lookup benchmark uses actual reference
+Java measurements; remaining comparisons use calculated operation counts.
+The other four Java programs were not separately executed for this report.
