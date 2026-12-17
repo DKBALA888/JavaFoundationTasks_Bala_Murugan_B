@@ -1,0 +1,104 @@
+DAY 1 - SET 3: BANK TRANSACTION MANAGEMENT
+TASK SUMMARY, COMPARISON AND COMPLEXITY
+
+Input: 30 hardcoded transactions in Java, with 100,000 sorted transaction
+IDs generated for the searching task. No CSV file is used.
+
+TASK 1 - LINEAR SEARCH AND BINARY SEARCH
+I used an array to store sorted transaction IDs. Linear Search checks
+one ID at a time, while Binary Search divides the search range in half.
+
+Comparisons for 100,000 IDs:
+Case           Linear Search    Binary Search
+Best           1                1
+Average        50000.5          15.68946
+Worst          100000           17
+
+Binary Search requires fewer comparisons for large sorted datasets.
+The average assumes all existing IDs are equally likely to be searched.
+One comparison represents checking one array element.
+
+TASK 2 - INSERTION SORT AND MERGE SORT
+I used both algorithms to sort account A101's statement by posting date
+in ascending order. Insertion Sort shifts elements into position, while
+Merge Sort divides the array and merges sorted parts.
+
+Original IDs: 1001, 1002, 1003, 1004, 1011
+Sorted IDs:   1002, 1004, 1003, 1001, 1011
+Both methods produce the same result.
+
+Stability: Transactions 1002 and 1004 have the same timestamp (09:05).
+Both algorithms keep 1002 before 1004, preserving their original order.
+This helps maintain a consistent statement for auditing. Insertion Sort
+is suitable for small or nearly sorted statements, while Merge Sort is
+more efficient for large, unsorted statements.
+
+TASK 3 - DUPLICATE DETECTION
+I used HashMap to store the latest transaction for each combination of
+account, amount and merchant. Transactions are sorted by timestamp first.
+A posting is flagged if another matching posting occurred within 60 seconds.
+HashMap avoids nested loops and allows fast lookup.
+
+Original ID    Flagged ID    Time Difference
+1001           1011          30 seconds
+1006           1016          60 seconds
+1021           1026          45 seconds
+
+Total transactions: 30 | Flagged: 3 | Unflagged: 27
+The scan takes O(n) expected time; sorting first takes O(n log n) in
+average/worst-case sorting time. The flags indicate possible duplicates.
+
+TASK 4 - STACK AND QUEUE
+I implemented a custom Stack and Queue using linked lists without library
+collections, and then compared them with Java's Stack and ArrayDeque.
+Stack follows LIFO to reverse the last adjustment. Queue follows FIFO to
+process the oldest manual-review request first.
+
+Stack: 500 -> 800 -> 1200 -> Undo: 800 -> Undo: 500
+Queue: 30 pending -> Review 1001 -> Review 1002 -> 28 pending
+Both custom and built-in versions produce the same demonstration results.
+
+Custom structures need manual node linking. Built-in structures require
+less code and are easier to maintain. Both use O(n) storage.
+
+TASK 5 - DIVIDE-AND-CONQUER AND BRUTE FORCE
+I used brute force to check every transaction amount and divide-and-conquer
+to split the array, find the minimum and maximum of each half and combine
+the results.
+
+Method                 Minimum    Maximum    Comparisons
+Brute Force            100.0      4500.0     58
+Divide-and-Conquer     100.0      4500.0     44
+
+Both methods give the same result and take O(n) time. Divide-and-conquer
+saves 14 comparisons but requires extra recursion stack space.
+
+COMPLEXITY TABLE
+Algorithm                     Best         Average       Worst          Space
+Linear Search                 O(1)         O(n)          O(n)           O(1)
+Binary Search                 O(1)         O(log n)      O(log n)       O(1)
+Insertion Sort                O(n)         O(n^2)        O(n^2)         O(1)
+Merge Sort                    O(n log n)   O(n log n)    O(n log n)     O(n)
+HashMap Scan                  O(n)         O(n)          O(n^2)*        O(n)
+Duplicate Scan + Sorting      O(n)         O(n log n)    O(n^2)*        O(n)
+Custom Stack Push/Pop         O(1)         O(1)          O(1)           O(n)
+Custom Queue Enqueue/Dequeue  O(1)         O(1)          O(1)           O(n)
+Built-in Stack/Queue Insert   O(1)         O(1)**        O(n)           O(n)
+Built-in Stack/Queue Remove   O(1)         O(1)          O(1)           O(n)
+Brute Force Min/Max           O(n)         O(n)          O(n)           O(1)
+Divide-and-Conquer Min/Max    O(n)         O(n)          O(n)           O(log n)
+
+n = number of records or stored elements. Space excludes the input array;
+stack and queue space refers to total storage, and time is per operation.
+* Conservative hash-collision worst-case bound; modern Java HashMap can
+  improve collision handling in many cases.
+** Amortized insertion cost, rather than a probabilistic average.
+
+CONCLUSION
+Each algorithm and data structure was selected based on the task. Binary
+Search reduces look-up comparisons, stable sorting preserves transaction
+order, HashMap detects possible duplicates, Stack and Queue manage bank
+operations, and divide-and-conquer reduces min/max comparisons.
+
+Note: The results are expected for the previously provided sample data
+and comparison-counting implementations, not fresh execution timings.
