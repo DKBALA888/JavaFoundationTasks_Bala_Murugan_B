@@ -1,0 +1,23 @@
+# Grocery Delivery Application — Scrum and Jira Assignment
+
+## Business scenario
+
+A regional supermarket chain is launching a grocery ordering and home-delivery application. Management requires an estimated, prioritised backlog before the first sprint begins.
+
+## Assignment tasks
+
+| Task | Deliverable |
+| --- | --- |
+| 1 | [Product Vision and Scrum Roles](Task_01_Product_Vision_and_Scrum_Roles.md) |
+| 2 | [Epics and User Stories](Task_02_Epics_and_User_Stories.md) |
+| 3 | [INVEST Checklist and Story Refinement](Task_03_INVEST_Checklist.md) |
+| 4 | [Acceptance Criteria](Task_04_Acceptance_Criteria.md) |
+| 5 | [Prioritised Backlog and Estimation](Task_05_Prioritised_Backlog_and_Estimation.md) |
+| 6 | [Jira Implementation, DoR and DoD](Task_06_Jira_DoR_and_DoD.md) |
+
+## Submission notes
+
+- Tasks 1–5 contain the proposed academic deliverables. Planning Poker votes and estimates are illustrative and must be validated by a real team if required.
+- Task 6 contains Jira setup instructions, the Definition of Ready, the Definition of Done and evidence instructions.
+- Complete the actual Jira project, capture screenshots and/or export the backlog CSV, then upload the evidence to this repository.
+- No grocery app source code is required for this assignment.
