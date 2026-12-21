@@ -1,0 +1,30 @@
+# Hospital Appointment Booking — Scrum Assignment
+
+Business scenario: a hospital group wants a mobile app for booking, rescheduling and cancellation, with reminders and doctor schedule management.
+
+## Submission files
+
+| Task | File |
+|---|---|
+| 1 | [Product Vision and Stakeholders](01_Product_Vision_and_Stakeholders.md) |
+| 2 | [Epics and User Stories](02_Epics_and_User_Stories.md) |
+| 3 | [INVEST Review and Rewrites](03_INVEST_Review.md) |
+| 4 | [Acceptance Criteria](04_Acceptance_Criteria.md) |
+| 5 | [Prioritised Backlog and Planning Poker](05_Prioritised_Backlog_and_Planning_Poker.md) |
+| 6 | [Definition of Ready and Definition of Done](06_Definition_of_Ready_and_Done.md) |
+
+## Deliverables
+
+- [Prioritised backlog CSV](Hospital_Prioritised_Backlog.csv)
+- [Jira import CSV](Hospital_Jira_Import.csv)
+- [Actual Jira backlog screenshot](screenshots/HAP_01_Jira_Backlog.jpg); [verified Jira export](HAP_Verified_Jira_Backlog.csv).
+
+## Project assumptions
+
+Published project: Hospital Appointment Booking (HAP), Scrum, 4 epics, 12 stories, 2 documentation tasks. Total story size: **40 points**. Proposed ordering is business value / effort, not MoSCoW. All work starts in To Do. No Sprint is started by this assignment.
+
+## Optional CSV import steps — DO NOT re-import into the existing HAP project
+
+If importing rather than publishing through connected Jira, create a separate Scrum space named Hospital Appointment Booking (HAP). Do not import into the Grocery or Insurance projects.
+
+Map Work item ID → Work item ID; Parent → Parent; Work type → Issue Type; Summary → Summary; Description → Description; Status → Status; Story Points → the board's configured estimate field (usually Story Points, or Story point estimate, depending on configuration); Labels → Labels. Map Epic, Story and Task to corresponding Jira types. Ensure 4 epics, 12 stories and 2 documentation tasks, linked parent epics, 40 story points. If the board shows dashes, inspect the board's configured estimate field and populate it instead of importing duplicates. Verify the board after import before recreating any records.
