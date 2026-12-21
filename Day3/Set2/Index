@@ -1,0 +1,23 @@
+# Insurance Claims Portal — Agile and Scrum Assignment
+
+An insurer is building a self-service portal for customers to lodge claims, upload supporting evidence and track settlement status.
+
+## Assignment deliverables
+
+| Task | File |
+| --- | --- |
+| 1 | [Task_01_Product_Vision_and_Agile_Comparison.md](Task_01_Product_Vision_and_Agile_Comparison.md) |
+| 2 | [Task_02_Epics_and_User_Stories.md](Task_02_Epics_and_User_Stories.md) |
+| 3 | [Task_03_INVEST_Review_and_Vertical_Splitting.md](Task_03_INVEST_Review_and_Vertical_Splitting.md) |
+| 4 | [Task_04_Claim_Registration_Acceptance_Criteria.md](Task_04_Claim_Registration_Acceptance_Criteria.md) |
+| 5 | [Task_05_Planning_Poker_and_Estimated_Backlog.md](Task_05_Planning_Poker_and_Estimated_Backlog.md) |
+| 6 | [Task_06_Jira_Project_and_Workflow.md](Task_06_Jira_Project_and_Workflow.md) |
+| Estimated backlog | [Insurance_Estimated_Backlog.csv](Insurance_Estimated_Backlog.csv) |
+| Definition of Done | [Insurance_Definition_of_Done.md](Insurance_Definition_of_Done.md) |
+| One-page note | [Scrum_Roles_Events_and_Artifacts_One_Page_Note.md](Scrum_Roles_Events_and_Artifacts_One_Page_Note.md) |
+
+**Prepared:** Four epics, 13 refined stories, proposed estimates totaling 45 story points, four registration acceptance-criteria sets including a failure case, and the DoD and Scrum note.
+
+**Pending:** Create the actual Jira project, configure four states, create the work items and attach the DoD, collect screenshots and export actual Jira items as CSV. Sample votes and estimates are illustrative; validate with the team when required.
+
+Upload the files from this package into the desired folder in your GitHub repository. The ZIP includes this index as README.md.
