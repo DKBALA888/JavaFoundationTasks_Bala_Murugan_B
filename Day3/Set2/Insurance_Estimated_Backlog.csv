@@ -1,0 +1,14 @@
+﻿Order,Story ID,Epic,Summary,User Story,Proposed Story Points,Initial Status
+1,US01,Claim Registration,Register a motor claim,"As a policyholder, I want to submit a motor claim with my policy number and incident details so that the insurer can begin reviewing my claim.",5,To Do
+2,US02,Claim Registration,Register a home claim,"As a policyholder, I want to submit a home claim with my policy number and property damage details so that the insurer can assess my claim.",5,To Do
+3,US03,Claim Registration,Save a claim draft,"As a policyholder, I want to save an incomplete claim as a draft so that I can finish submitting it later.",3,To Do
+4,US04,Claim Registration,Resume a claim draft,"As a policyholder, I want to reopen my saved claim draft so that I can continue without re-entering information.",3,To Do
+5,US05,Document Upload,Upload photographic evidence,"As a policyholder, I want to upload a photo to my submitted claim so that I can provide visual evidence of the damage.",3,To Do
+6,US06,Document Upload,Upload PDF evidence,"As a policyholder, I want to upload a PDF supporting document to my submitted claim so that I can provide the required written evidence.",5,To Do
+7,US07,Document Upload,Remove pending attachment,"As a policyholder, I want to remove an attachment that has not yet been submitted for review so that I can correct an upload mistake.",2,To Do
+8,US08,Claim Tracking,View current claim status,"As a policyholder, I want to view the current recorded status of my claim so that I know its progress.",3,To Do
+9,US09,Claim Tracking,View claim status history,"As a policyholder, I want to see dated changes to my claim status so that I can understand the progress of my claim.",5,To Do
+10,US10,Claim Tracking,View outstanding documents,"As a policyholder, I want to see which supporting documents the insurer has requested so that I can supply missing information.",3,To Do
+11,US11,Settlement Notifications,Receive settlement approval update,"As a policyholder, I want to receive an in-portal notification when my claim settlement is approved so that I know the insurer has made a settlement decision.",3,To Do
+12,US12,Settlement Notifications,Receive settlement payment update,"As a policyholder, I want to receive an in-portal notification when the settlement payment is recorded so that I know when the payment has been processed.",3,To Do
+13,US13,Settlement Notifications,Mark notifications as read,"As a policyholder, I want to mark a settlement notification as read so that I can identify new updates.",2,To Do
