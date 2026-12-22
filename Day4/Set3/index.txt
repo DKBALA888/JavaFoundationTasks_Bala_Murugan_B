@@ -1,0 +1,8 @@
+Business Scenario	An e-learning company's team is on day 6 of a 10-day sprint when the Product Owner asks for a 'certificate download' feature for an upcoming launch.
+Tasks	1.	Using a supplied backlog and velocity of 30 points, plan the sprint and state the Sprint Goal.
+2.	Analyse the impact of the new request on the sprint: what can be swapped out, what must wait and how the Sprint Goal is protected.
+3.	Write the stand-up statements for a developer who is blocked on a missing API contract and the Scrum Master's follow-up action.
+4.	Calculate the velocity for the sprint from a completed-points table where one story is 80 percent done, and explain how partially done work is counted.
+5.	Facilitate a retrospective using the Start-Stop-Continue format and produce three SMART action items.
+6.	Explain, in a short note, how automation (unit tests, linting, pipeline) supports the Definition of Done.
+Deliverables	Sprint plan, change-impact note, velocity calculation and retrospective actions.
