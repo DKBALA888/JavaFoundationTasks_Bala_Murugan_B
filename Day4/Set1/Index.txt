@@ -1,0 +1,8 @@
+Business Scenario	A fintech team of five developers is in a 10-day sprint. Previous sprint velocities were 21, 24 and 23 story points. On day 4 the business asks for a refund-to-wallet feature.
+Tasks	1.	Calculate the average velocity, select stories from a supplied backlog to match it, and write a measurable Sprint Goal.
+2.	Break three selected stories into tasks with hour estimates and record them on the sprint board.
+3.	Write a daily stand-up update (yesterday, today, impediment) for three team members on day 3.
+4.	Re-prioritise the backlog after the refund-to-wallet request: state what is added, what is removed and who decides.
+5.	Prepare a sprint burndown for 10 days from a supplied completed-points table and interpret the trend.
+6.	Write the retrospective (what went well, what to improve, two action items with owners) and map the Definition of Done to a build pipeline (build, test, review, merge).
+Deliverables	Sprint backlog, impediment log, burndown chart, retrospective actions and a half-page pipeline mapping.
