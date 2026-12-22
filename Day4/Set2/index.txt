@@ -1,0 +1,8 @@
+Business Scenario	An airline's web check-in team is mid-sprint when the payment-gateway sandbox needed for the seat-upgrade story becomes unavailable.
+Tasks	1.	Compute the team capacity (six members, 8 working days, 70 percent focus factor) and decide the number of points to commit.
+2.	Write the Sprint Goal and select stories; document the Definition of Ready check for each selected story.
+3.	Log the impediment (description, impact, owner, escalation path, expected resolution) and show how the Scrum Master would remove it.
+4.	Run a refinement session on next sprint's top five stories: split one oversized story and re-estimate.
+5.	Prepare the Sprint Review agenda and demonstration script against the acceptance criteria.
+6.	Run one stand-up in written, asynchronous format for a distributed team across two time zones and compare it with a live stand-up.
+Deliverables	Impediment log, sprint plan, review agenda and the written async stand-up.
