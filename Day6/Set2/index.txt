@@ -1,0 +1,7 @@
+An insurer's policy-administration team requires reports from policies, customers, premiums and claims.
+1.	Write eight queries: policies expiring in the next 30 days, premium per product, customers with more than one active policy, claim ratio per product, policies without claims, average premium by age band, monthly new policies and the top-5 agents by premium.
+2.	Use DATE_ADD, DATEDIFF, CASE, CONCAT and SUBSTRING to build age bands and masked policy numbers.
+3.	Use GROUP BY with HAVING to find products whose claim ratio is above 60 percent.
+4.	Use INNER, LEFT and CROSS joins appropriately and explain the choice for each query.
+5.	Document the expected output for each query.
+reports.sql and the expected-result document.
