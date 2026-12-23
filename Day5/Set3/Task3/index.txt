@@ -1,0 +1,1 @@
+Create a user-defined database, rename a table, and drop and recreate a database; document the steps and what happens to the files.
