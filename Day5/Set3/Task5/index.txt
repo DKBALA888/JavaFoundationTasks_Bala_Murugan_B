@@ -1,0 +1,1 @@
+Show the difference between SQL and NoSQL for this data in a short comparison table (structure, consistency, scalability, typical use).
