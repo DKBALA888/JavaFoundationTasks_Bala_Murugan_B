@@ -1,0 +1,7 @@
+Business Scenario	A telecom operator wants usage and billing summaries from subscribers, plans, call_records and invoices.
+Tasks	1.	Write eight queries: total call minutes per plan, subscribers exceeding their data limit, month-wise revenue, invoices overdue by more than 15 days, subscribers with no usage, ARPU by circle, plan popularity and the top-10 data consumers.
+2.	Use string and date functions to format invoice numbers and calculate the due-date status.
+3.	Demonstrate the effect of NULL on SUM and AVG using subscribers with missing usage rows and fix it with IFNULL / COALESCE.
+4.	Create a query that uses a join with GROUP BY and an aggregate to show revenue per plan and circle.
+5.	Document each query's purpose and expected output.
+Deliverables	reports.sql and the output document.
