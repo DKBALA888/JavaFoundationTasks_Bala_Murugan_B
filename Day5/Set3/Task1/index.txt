@@ -1,0 +1,1 @@
+Normalise to 3NF; separate Patient, Doctor, Department, Visit and Billing and explain each decomposition step.
