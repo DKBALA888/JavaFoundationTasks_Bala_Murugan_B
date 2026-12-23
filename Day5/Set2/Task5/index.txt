@@ -1,0 +1,1 @@
+Use ALTER TABLE to add a 'kyc_status' column, rename a table and drop a constraint; document each effect.
