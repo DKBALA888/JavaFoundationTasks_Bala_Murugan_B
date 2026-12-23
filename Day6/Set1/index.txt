@@ -1,0 +1,7 @@
+Business Scenario	The retail sales team needs daily and monthly reports from orders, order_items, customers and products tables.
+Tasks	1.	Write eight queries: top-5 products by revenue, month-wise sales, customers with more than three orders (HAVING), average basket value per city, orders without payment (LEFT JOIN), customers with no orders, product-category revenue share and the day with the highest sales.
+2.	Use string, date and mathematical functions (UPPER, CONCAT, DATEDIFF, DATE_FORMAT, ROUND) to create customer-friendly output columns.
+3.	Demonstrate NULL behaviour in COUNT(*), COUNT(column), SUM and AVG with an example from your data.
+4.	Explain the difference between WHERE and HAVING using one of your queries.
+5.	Document the expected result set for every query.
+Deliverables	reports.sql and an output document with the expected results.
