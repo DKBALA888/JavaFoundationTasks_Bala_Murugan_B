@@ -1,0 +1,1 @@
+Insert, update and delete sample data and retrieve patients visited in a given month and doctors by department.
