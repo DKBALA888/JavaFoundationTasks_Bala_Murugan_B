@@ -1,0 +1,2 @@
+
+Tasks	1.	Write eight queries: top-5 products by revenue, month-wise sales, customers with more than three orders (HAVING), average basket value per city, orders without payment (LEFT JOIN), customers with no orders, product-category revenue share and the day with the highest sales.
