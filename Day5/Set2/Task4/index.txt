@@ -1,0 +1,1 @@
+Insert, update and delete records; use AND, OR, IN, BETWEEN and LIKE to find accounts opened in the last quarter with a balance above a threshold.
