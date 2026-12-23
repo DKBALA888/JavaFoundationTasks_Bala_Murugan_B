@@ -1,0 +1,1 @@
+Create the schema with appropriate constraints: valid visit dates, non-negative bill amounts and a default status of 'OPEN'.
