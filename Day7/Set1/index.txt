@@ -1,0 +1,7 @@
+Business Scenario	A logistics company analyses shipments across hubs, carriers, customers and delivery events.
+Tasks	1.	Solve ten business questions using INNER, LEFT, RIGHT and self joins, for example: shipments delayed by more than two days with carrier names, hubs with no outbound shipments and employees with their supervisors.
+2.	Use IN, EXISTS, ANY and ALL to find customers who shipped to every hub and carriers whose average delay is above the overall average.
+3.	Rewrite two subqueries as joins and explain which form is more readable and which is faster on your data.
+4.	Write one nested subquery returning the second-highest shipping cost per hub.
+5.	Explain why each join type was chosen for the ten questions in a short table.
+Deliverables	advanced_reports.sql and the join-choice table.
