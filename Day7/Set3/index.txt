@@ -1,0 +1,7 @@
+Business Scenario	The retailer wants to analyse returns, refunds, products, customers and stores.
+Tasks	1.	Solve ten questions such as products with a return rate above 10 percent, customers with returns but no refund, stores with the highest refund value and employees and their managers.
+2.	Demonstrate the NULL pitfall with NOT IN and correct it with NOT EXISTS.
+3.	Use ANY and ALL to compare each store's refund with the refunds of the other stores in its region.
+4.	Write two nested subqueries and include the execution results.
+5.	Explain how each of the ten solutions would change if the data volume grew a hundred times.
+Deliverables	advanced_reports.sql and the explanation note.
