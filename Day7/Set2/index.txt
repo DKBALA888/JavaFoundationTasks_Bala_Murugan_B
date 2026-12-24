@@ -1,0 +1,7 @@
+Business Scenario	A bank's credit team studies loans, customers, branches, repayments and guarantors.
+Tasks	1.	Solve ten questions including loans overdue by more than three instalments, customers with loans in more than one branch, guarantors who are also borrowers (self join) and branches with no loans.
+2.	Use correlated and uncorrelated subqueries to find customers whose total loan exposure exceeds the branch average.
+3.	Use EXISTS and NOT EXISTS to find customers with a loan but no repayment in the last 60 days.
+4.	Write a nested subquery that finds branches whose highest loan is greater than the average of all branch maximums.
+5.	Document the reason for each join and subquery chosen.
+Deliverables	advanced_reports.sql and a justification note.
