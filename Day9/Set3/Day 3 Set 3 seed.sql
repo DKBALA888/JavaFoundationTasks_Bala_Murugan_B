@@ -1,0 +1,35 @@
+INSERT INTO Plans VALUES
+(1, 'Basic Plan', 'PREPAID', 100, 28, 'ACTIVE'),
+(2, 'Standard Plan', 'PREPAID', 200, 56, 'ACTIVE'),
+(3, 'Premium Plan', 'PREPAID', 500, 84, 'ACTIVE'),
+(4, 'Monthly Plan', 'POSTPAID', 399, 30, 'ACTIVE'),
+(5, 'Old Plan', 'PREPAID', 150, 28, 'INACTIVE');
+
+INSERT INTO Subscribers VALUES
+(101, 'Arun', '9000000001', 'PREPAID',
+ '000000000001', 'TEST001', 30, 1,
+ CURDATE() + INTERVAL 10 DAY),
+
+(102, 'Kumar', '9000000002', 'PREPAID',
+ '000000000002', 'TEST002', 120, 2,
+ CURDATE() + INTERVAL 20 DAY),
+
+(103, 'Priya', '9000000003', 'PREPAID',
+ '000000000003', 'TEST003', 20, 1,
+ CURDATE() + INTERVAL 5 DAY),
+
+(104, 'Ravi', '9000000004', 'POSTPAID',
+ '000000000004', 'TEST004', 25, 4,
+ CURDATE() + INTERVAL 30 DAY),
+
+(105, 'Divya', '9000000005', 'PREPAID',
+ '000000000005', 'TEST005', 45, 3,
+ CURDATE() + INTERVAL 15 DAY);
+
+INSERT INTO RechargeHistory
+(subscriber_id, plan_id, amount)
+VALUES
+(101, 1, 100),
+(102, 2, 200),
+(103, 1, 100),
+(105, 3, 500);
